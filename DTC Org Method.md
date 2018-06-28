@@ -1,61 +1,82 @@
-### Diagnostic Trouble Code Organizational Methodology 
+## Diagnostic Trouble Code Organizational Methodology 
+
+**This section of the Wiki explains how to "break the code" so you know where in the Trouble Shooting section of this Wiki you need to go to start your diagnostics**
+
+A Diagnostic Trouble Code (DTC, DTCs if plural) is a ten digit alpha numeric code that is set and stored in memory of one or more Modules.
+
+They are set as a response to the following conditions: 
+
+* Communication Bus fault  
+* Input Sensor readings are out of their normal range
+* Input Sensor readings are within range but not reading the value that is expected based upon actuator commands or readings from other sensors 
+* Output Actuator measurable parameters out of their normal range
+* Output Actuator measurable parameters within range but not reading the value that is expected based upon actuator commands or readings from other sensors
 
 
-A Diagnostic Trouble Code (DTC, DTCs if plural) is a ten digit alpha numeric code that is set and stored in memory when sensor readings are out of their normal range
-or are within range but not reading the value that is expected based upon actuator commands or readings from other sensors. 
-This is explained in detail in the Trouble Shooting section of this Wiki
 
-It is also in the Trouble Shooting section of this Wiki where it is explained how these codes are used to diagnose and fix problems with the EMPowerSystem.
+### How to read the code:
 
-#### How to read the code:
+#### This is an example code : **00 | 02 | 01 | T1 | 13** 
+As we go we  will break this code apart piece by piece.
 
-The ten digits are split into Identifier Blocks of two digits each assigned as follows: 01 : 23 : 45 : 67 : 89 
-
-So 0 is the Code Digit 0 and it is the  Block Digit 1 in Block One, 9 is the Code Digit 9 and is Block Digit 2 in Block Five
+The ten Code Digits are split into five Identifier Blocks of two Block Digits
 
 ##### Here it is as a table:
 
-| Digit | Block 1 | Block 2 | Block 3 | Block 4 | Block 5 |
+| Digit \  Identifier Block | Block 1 | Block 2 | Block 3 | Block 4 | Block 5 |
 | --- | --- | --- | --- | ---- | --- |
 | Block Digit | 1 , 2 | 1 , 2 | 1 , 2 | 1 , 2 | 1 , 2 |
-| Code Digit | 0 , 1 | 2 , 3 | 4 , 5 | 6 , 7 | 8 , 9 |
+| Code Digit | 0 , 1 | 2 , 3 | 4 , 5 | 6 , 7 | 8 , 9 | 
+| Our Example | 0 , 0 | 0 , 2 | 0 , 1 | T , 1 | 1 , 3 | 
+  
 
- 
-Because each digit can be represented by 0-9 and A-Z  there are 10+26=36 possible combinations per digit.
+**T** is Code Digit 7 and it is Block Digit 1 in Block 4
+
+**3** is the Code Digit 9 and is Block Digit 2 in Block 5
+
+If each digit is represented by 0-9 and A-Z there are 10+26=36 possible combinations per digit.
 Each Identifier Block having two digits of 36 possible combinations has a total  of 36*36=1296 possible combinations per Identifier Block 
 This could be expanded further by including a-z and other ASCII symbols such as &,%,$,# etc.
 
-##### Each block represents the following:
+##### Each Block represents the following:
 
 | Identifier Block | Identifier Class |
 | --- | --- |
 | Block 1 | Network Identifier |
 | Block 2 | Module Identifier |
-| Block 3 | Sub-System, Sub-Module or Slave-Module Identifier |
+| Block 3 | Sub/Slave Identifier |
 | Block 4 | Component Identifier |
 | Block 5 | Fault Identifier | 
 
-#### Identifier Class Descriptions:
+#### **Identifier Class Descriptions:**
 
-**The Network Identifier** identifies the network the DTC was set on.
+#### Block 1 : *The Network Identifier* 
+
+Identifies the network the DTC was set on.
  
 Not all DTCs are shared between all networks, only the networks associated with a DTC are shared the DTC.  
 
 The Network Identifier is an assignment value. The Local Network must generate a unique Internet IP address number to identify itself.
-This number is then assigned the value 00 as its Network Identifier. Each External Network the Local Network integrates with will be assigned a Network Identifier in order by first contact.
+This IP address number is then assigned the value 00 as its Network Identifier. Each External Network the Local Network integrates with will be assigned a Network Identifier in order by first contact.
 So the first External Network integrated with would have its IP address assigned as 01, the second External Network integrated with would have its IP address assigned as 02 etc.
 
+This information is stored on the Data Logger Sub-Module of the User Interface, Communications Hub, Setup and Diagnostics Module. 
+A back up of this information is highly recommended in case of irrevocable damage to the Data Logger Sub-Module of the User Interface, Communications Hub, Setup and Diagnostics Module.  
+ 
 ##### As a table it looks like this:
 
 | Network Identifier | Network IP address Example (not a real IP address) |
 | --- | --- | --- | 
 | 00                 | 127.255.255.255 (Local Network)                    |
 | 01                 | 489.001.569.421 (first External Network)           |
-| 02				 | 300.005.021.601 (second External Network)        |
+| 02				 | 300.005.021.601 (second External Network)          |
 | Etc.               | Etc.                                               |
 
-**The Module Identifier** identifies the module on the network that set the DTC.
-Not all DTCs are shared between all Modules, only the Modules associated with the DTC and the User Interface Hub, Setup and Diagnostics Module are shared the DTC.
+#### Block 2 : *The Module Identifier* 
+
+Identifies the module on the network that set the DTC.
+
+Not all DTCs are shared between all Modules, only the Modules associated with the DTC and the User Interface, Communications Hub, Setup and Diagnostics Module are shared the DTC.
 
 ##### Current Module Identifiers are as followed:
 
@@ -63,7 +84,7 @@ Not all DTCs are shared between all Modules, only the Modules associated with th
 | --- | --- | 
 | 00                | User Interface Module                               |
 | 01                | User Interface Hub, Setup and Diagnostics Module    |
-| 02                | Thermal Fluid Collector and Storage Module          |
+| 02                | Thermal Collector and Fluid Storage Module          |
 | 03                | Weather Monitoring Module                           |
 | 04                | Photo-voltaic Charge Controller Module              |
 | 05                | Wind Charge Controller Module                       |
@@ -120,11 +141,13 @@ And #3 Greenhouse Module would be assigned the Identifier 4F
 | 4J                |#3 HVAC Module                                         |
 | Etc.              | Etc.                            |
 
+The Sub-System, Sub-Module or Slave-Module Identifier
+
 **The Sub-System, Sub-Module or Slave-Module Identifier** identifies the Sub-System, Sub-Module or Slave-Module that set the DTC.
 
 **The Sub-System Identifiers** are universal to all Modules and divide the Module into its three primary functions.
 
-##### There are two Sub-System Identifiers:
+##### There are three Sub-System Identifiers:
 
 | Sub-System Identifier | Sub-System Name |
 | --- | --- |
@@ -157,4 +180,6 @@ A Slave-Module can communicate on the Local Network the same as the Master-Modul
 | B0                      | Slave-Module B Communication
 | B1                      | Slave-Module B Input 
 | B2	                  | Slave-Module B Output 
-| Etc.                    | Etc.            
+| Etc.                    | Etc.    
+
+#### **Component Identifier**        

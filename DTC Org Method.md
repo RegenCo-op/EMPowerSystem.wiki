@@ -1,16 +1,7 @@
 ## Diagnostic Trouble Code Organizational Methodology 
 
-**This section of the Wiki explains how to "break the code" so you know where in the Trouble Shooting section of this Wiki you need to go to start your diagnostics**
+**This section of the Wiki explains how to "break the code" so you know where in the Trouble Shooting section of this Wiki you need to go to start your diagnostics.**
 
-A Diagnostic Trouble Code (DTC, DTCs if plural) is a ten digit alpha numeric code that is set and stored in memory of one or more Modules.
-
-They are set as a response to the following conditions: 
-
-* Communication Bus fault  
-* Input Sensor readings are out of their normal range
-* Input Sensor readings are within range but not reading the value that is expected based upon actuator commands or readings from other sensors 
-* Output Actuator measurable parameters out of their normal range
-* Output Actuator measurable parameters within range but not reading the value that is expected based upon actuator commands or readings from other sensors
 
 
 
@@ -140,8 +131,6 @@ And #3 Greenhouse Module would be assigned the Identifier 4F
 | 4I                |#3 Aquaponics Module                                   |
 | 4J                |#3 HVAC Module                                         |
 | Etc.              | Etc.                            |
-
-The Sub-System, Sub-Module or Slave-Module Identifier
 
 **The Sub-System, Sub-Module or Slave-Module Identifier** identifies the Sub-System, Sub-Module or Slave-Module that set the DTC.
 

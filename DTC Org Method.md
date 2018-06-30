@@ -51,11 +51,12 @@ Not all DTCs are shared between all networks, only the networks associated with 
 
 The Network Identifier is a value that isn't strictly necessary if the EMPowerSystem is operating independently of an External Network.
 However, to keep the DTC coding structure consistent, it is still used.
-The Local Network number is always assigned the value 00 as its Network Identifier.
+The Local Network number is always the value 00 as its Network Identifier.
 When the Local Network is tied to an External Network the two networks must have a way to identify each other. 
-The way this is done is through the use of a static Internet IP address.
-Each External Network the Local Network integrates with will be assigned a Network Identifier in order by first contact.
-So the first External Network integrated with would have its IP address assigned as 01, the second External Network integrated with would have its IP address assigned as 02 etc.
+The way this is done is through the use of a Static Internet IP Address.
+A Network Identifier will be assigned to each External Network's Static Internet IP Address the Local Network integrates with in order by first contact.
+So the first External Network integrated with would have 01 assigned to its Static Internet IP Address,  
+the second External Network integrated with would have 02 assigned to its  Static Internet IP Address etc.
 
 ##### As a table it looks like this:
 

@@ -39,6 +39,8 @@ This could be expanded further by including a-z and other ASCII symbols such as 
 | Block 4 | Component Identifier |
 | Block 5 | Fault Identifier | 
 
+
+
 #### **Identifier Class Descriptions:**
 
 #### Block 1 : *The Network Identifier* 
@@ -47,21 +49,24 @@ Identifies the network the DTC was set on.
  
 Not all DTCs are shared between all networks, only the networks associated with a DTC are shared the DTC.  
 
-The Network Identifier is an assignment value. The Local Network must generate a unique Internet IP address number to identify itself.
-This IP address number is then assigned the value 00 as its Network Identifier. Each External Network the Local Network integrates with will be assigned a Network Identifier in order by first contact.
+The Network Identifier is a value that isn't strictly necessary if the EMPowerSystem is operating independently of an External Network.
+However, to keep the DTC coding structure consistent, it is still used.
+The Local Network number is always assigned the value 00 as its Network Identifier.
+When the Local Network is tied to an External Network the two networks must have a way to identify each other. 
+The way this is done is through the use of a static Internet IP address.
+Each External Network the Local Network integrates with will be assigned a Network Identifier in order by first contact.
 So the first External Network integrated with would have its IP address assigned as 01, the second External Network integrated with would have its IP address assigned as 02 etc.
 
-This information is stored on the Data Logger Sub-Module of the User Interface, Communications Hub, Setup and Diagnostics Module. 
-A back up of this information is highly recommended in case of irrevocable damage to the Data Logger Sub-Module of the User Interface, Communications Hub, Setup and Diagnostics Module.  
- 
 ##### As a table it looks like this:
 
-| Network Identifier | Network IP address Example (not a real IP address) |
+| Network Identifier | Static Internet IP address Example                        |
 | --- | --- | --- | 
-| 00                 | 127.255.255.255 (Local Network)                    |
-| 01                 | 489.001.569.421 (first External Network)           |
-| 02				 | 300.005.021.601 (second External Network)          |
+| 00                 | 127.255.255.255                     |
+| 01                 | 489.001.569.421         |
+| 02				 | 300.005.021.601         |
 | Etc.               | Etc.                                               |
+
+In our example code of **00 | 02 | 01 | T1 | 13** we see that our code was set on the Local Network.
 
 #### Block 2 : *The Module Identifier* 
 
@@ -71,12 +76,12 @@ Not all DTCs are shared between all Modules, only the Modules associated with th
 
 ##### Current Module Identifiers are as followed:
 
-| Module Identifier | Module Name |
+| Module Identifier | Module Name | Static Internet IP address Example
 | --- | --- | 
-| 00                | User Interface Module                               |
-| 01                | User Interface Hub, Setup and Diagnostics Module    |
-| 02                | Thermal Collector and Fluid Storage Module          |
-| 03                | Weather Monitoring Module                           |
+| 00                | Gateway, Server, Setup and Diagnostics Module       | 127.255.255.255 (Local Network)                              
+| 01                | User Interface Module                               | 489.001.569.421 (first External Network) 
+| 02                | Thermal Collector and Fluid Storage Module          | 300.005.021.601 (second External Network)
+| 03                | Weather Monitoring Module                           | Etc.                                     
 | 04                | Photo-voltaic Charge Controller Module              |
 | 05                | Wind Charge Controller Module                       |
 | 06				| Battery Charge Monitor Module                       |
